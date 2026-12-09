@@ -1,0 +1,112 @@
+using System.Security.Cryptography;
+using UnityEngine;
+using UnityEngine.InputSystem;
+using UnityEngine.UI;
+public class Player : MonoBehaviour
+{
+
+    //--------------PUBLIC VARS--------------
+
+    //-----prefabs------
+    public GameObject p_scissors;
+
+    //------input------
+    public InputActionReference p_movement;
+
+    public InputActionReference p_summonScissors;
+
+    //------health systems-----
+    public int p_maxHealthPoints = 100;
+    public int p_healthPoints = 100;
+
+    public Slider healthBar;
+    public Slider chiBar;
+
+    //dont have max for chiPoints so that oyu can "Overload" your chi
+    public int p_chiPoints = 100;
+    //--------movement----------
+
+
+    //--------------PRIVATE VARS--------------
+
+    //----components---
+    //private Rigidbody m_rigidbody;
+
+    //-----movement-----
+    private CharacterController m_characterController;
+    private float m_speed = 5.0f;
+    private Vector3 m_movement;
+
+    private float m_hasSummonedScissors;
+    private bool m_isScissorActive = false;
+
+    private GameObject m_scissors;
+    // Start is called once before the first execution of Update after the MonoBehaviour is created
+    void Start()
+    {
+        //m_rigidbody = GetComponent<Rigidbody>();
+        m_characterController = GetComponent<CharacterController>();
+    }
+
+
+    // Update is called once per frame
+    void Update()
+    {
+
+        m_movement = p_movement.action.ReadValue<Vector3>();
+        //1 is true 0 is false
+        m_hasSummonedScissors = p_summonScissors.action.ReadValue<float>();
+
+
+        m_characterController.SimpleMove(m_movement * m_speed);
+
+        if(m_hasSummonedScissors == 1.0f)
+        {
+            chiBar.value = (float)p_chiPoints / 100.0f;
+        }
+
+        if(m_hasSummonedScissors == 1.0f && !m_isScissorActive)
+        {
+            //instantiate scissor object, should exist for as long as button is pressed
+            m_scissors = Instantiate(p_scissors);
+            m_scissors.transform.position = transform.position;
+
+            m_isScissorActive = true;
+        }
+        if (m_hasSummonedScissors == 0.0f)
+        {
+            //destroy scissors
+            Destroy(m_scissors);
+            m_isScissorActive = false;
+        }    
+        healthBar.value = (float)p_healthPoints / 100;
+    }
+
+    private void ReturnScissors()
+    {
+       // m_scissors = GetComponent<Scissors>();
+
+       // m_scissors.
+
+    }
+
+    private void FixedUpdate()
+    {
+
+        //transform.position += m_movement * 5.0f; //AddForce(m_movement * 10.0f, ForceMode.Force);
+    }
+
+
+    //---------PUBLIC FUNCTIONS------------
+
+    public void takeDamage(int damage, Vector3 knockback, float knockbackForce)
+    {
+        p_healthPoints -= damage;
+        m_characterController.Move(knockback * knockbackForce * Time.deltaTime);
+
+        Debug.Log(p_healthPoints);
+
+        if (p_healthPoints <= 0)
+            Destroy(gameObject);
+    }
+}
