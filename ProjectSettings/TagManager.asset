@@ -6,6 +6,7 @@ TagManager:
   tags:
   - Scissors
   - Enemy
+  - Chi
   layers:
   - Default
   - TransparentFX

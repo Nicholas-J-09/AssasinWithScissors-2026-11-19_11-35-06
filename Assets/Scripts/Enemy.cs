@@ -5,6 +5,7 @@ public class Enemy : MonoBehaviour
 {
     //----------PUBLIC VARS-----------
 
+    public GameObject p_chiPrefab;
     //--ENEMY AI---
     private NavMeshAgent m_agent;
     //----------PRIVATE VARS-----------
@@ -61,7 +62,7 @@ public class Enemy : MonoBehaviour
         if(m_currentHealth <= 0)
         {
 
-            Destroy(gameObject);
+            death();
         }
     }
 
@@ -87,5 +88,15 @@ public class Enemy : MonoBehaviour
     public int getHealth()
     {
         return m_currentHealth;
+    }
+
+    private void death()
+    {
+        if(Random.Range(0,2) < 1)
+        {
+            GameObject chi = Instantiate(p_chiPrefab);
+            chi.transform.position = transform.position;
+        }
+        Destroy(gameObject);
     }
 }

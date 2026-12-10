@@ -23,7 +23,7 @@ public class Player : MonoBehaviour
     public Slider chiBar;
 
     //dont have max for chiPoints so that oyu can "Overload" your chi
-    public int p_chiPoints = 100;
+    public float p_chiPoints = 100.0f;
     //--------movement----------
 
 
@@ -60,12 +60,13 @@ public class Player : MonoBehaviour
 
         m_characterController.SimpleMove(m_movement * m_speed);
 
-        if(m_hasSummonedScissors == 1.0f)
+        if(m_hasSummonedScissors == 1.0f && p_chiPoints > 0.0f)
         {
-            chiBar.value = (float)p_chiPoints / 100.0f;
+            p_chiPoints -= 0.1f;
+            chiBar.value = p_chiPoints / 100.0f;
         }
 
-        if(m_hasSummonedScissors == 1.0f && !m_isScissorActive)
+        if (m_hasSummonedScissors == 1.0f && !m_isScissorActive && p_chiPoints > 0.0f)
         {
             //instantiate scissor object, should exist for as long as button is pressed
             m_scissors = Instantiate(p_scissors);
@@ -73,13 +74,17 @@ public class Player : MonoBehaviour
 
             m_isScissorActive = true;
         }
-        if (m_hasSummonedScissors == 0.0f)
+        if (m_hasSummonedScissors == 0.0f || p_chiPoints < 0.0f)
         {
             //destroy scissors
             Destroy(m_scissors);
             m_isScissorActive = false;
         }    
+
+        //update health bars
         healthBar.value = (float)p_healthPoints / 100;
+        chiBar.value = p_chiPoints / 100.0f;
+
     }
 
     private void ReturnScissors()
@@ -108,5 +113,16 @@ public class Player : MonoBehaviour
 
         if (p_healthPoints <= 0)
             Destroy(gameObject);
+    }
+
+    
+    public void setChi(float value)
+    {
+        p_chiPoints = value;
+    }
+
+    public float getChi()
+    {
+        return p_chiPoints;
     }
 }

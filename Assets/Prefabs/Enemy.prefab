@@ -165,7 +165,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 48ac886d8af1a3046b570a65bcc28f5f, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Enemy
-  p_target: {fileID: 0}
+  p_chiPrefab: {fileID: 3677086802279413987, guid: 06995566efdd6e44187e9776ba4314bc, type: 3}
   m_hitCooldown: 3
 --- !u!136 &5462238209737077698
 CapsuleCollider:
