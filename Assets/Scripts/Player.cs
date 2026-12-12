@@ -125,4 +125,32 @@ public class Player : MonoBehaviour
     {
         return p_chiPoints;
     }
+
+    //get and set health
+    public void setMaxHealth(int value)
+    {
+        p_maxHealthPoints = value;
+    }
+    public int getMaxHealth()
+    {
+        return p_maxHealthPoints;
+    }
+
+    public void setHealth(int value)
+    {
+        p_healthPoints = value;
+    }
+    public int getHealth()
+    {
+        return p_healthPoints;
+    }
+
+    public void setSpeed(float value)
+    {
+        m_speed = value;
+    }
+    public float getSpeed()
+    {
+        return m_speed;
+    }    
 }

@@ -5,14 +5,16 @@ using UnityEngine;
 public class EnemySpawner : MonoBehaviour
 {
 
-    private static bool canSpawn; // only spawn if the flag is true.
-    public static int level = 0;
+    private bool canSpawn; // only spawn if the flag is true.
+    public  int level = 0;
     //----------PUBLIC VARS-----------
     public GameObject p_enemyPrefab;
-
+    public Upgrades p_upgradeMenu;
     //----------PRIVATE VARS------------
-    private float m_cooldown = 10;
+    private  float m_cooldown = 1;
     private GameObject[] m_enemies;
+
+    private bool m_isMenuActivated = false;
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
@@ -27,25 +29,41 @@ public class EnemySpawner : MonoBehaviour
         //decrease TImer
         m_cooldown -= Time.deltaTime;
 
-        if(m_cooldown <= 0)
+        m_enemies = GameObject.FindGameObjectsWithTag("Enemy");
+        int count = m_enemies.Length;
+
+
+        if (count == 0 && m_isMenuActivated)
         {
-            m_enemies = GameObject.FindGameObjectsWithTag("Enemy");
-            int count = m_enemies.Length;
+            Canvas canvas = FindAnyObjectByType<Canvas>();
 
-            if(count == 0)
-            {
-                canSpawn = true;
-            }
 
-            if(count < (10 + level) && canSpawn)
-            {
-                SpawnEnemy(1);
-                m_cooldown = 1;
-            }
+            Upgrades menu = Instantiate(p_upgradeMenu, canvas.transform);
+      
+            menu.transform.position = transform.position + new Vector3(400, 200, 0);
 
-            if (count == (10 + level))
-                canSpawn = false;
+            m_isMenuActivated = false;
         }
+
+        if (m_cooldown <= 0)
+        {
+
+            if (count == 0 && m_cooldown != 0)
+            {
+                m_isMenuActivated = true;
+                canSpawn = true;
+                level += 1;
+                m_cooldown = 10;
+            }
+        }
+        if (count < (10 + level) && canSpawn)
+        {
+            SpawnEnemy(1);
+        }
+
+        if (count == (10 + level))
+            canSpawn = false;
+
 
     }
 
