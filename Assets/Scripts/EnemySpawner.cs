@@ -4,6 +4,9 @@ using UnityEngine;
 
 public class EnemySpawner : MonoBehaviour
 {
+
+    private static bool canSpawn; // only spawn if the flag is true.
+    public static int level = 0;
     //----------PUBLIC VARS-----------
     public GameObject p_enemyPrefab;
 
@@ -20,6 +23,7 @@ public class EnemySpawner : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
+
         //decrease TImer
         m_cooldown -= Time.deltaTime;
 
@@ -28,13 +32,21 @@ public class EnemySpawner : MonoBehaviour
             m_enemies = GameObject.FindGameObjectsWithTag("Enemy");
             int count = m_enemies.Length;
 
-            if(count < 10)
+            if(count == 0)
             {
-                SpawnEnemy(1);
-                m_cooldown = 3;
+                canSpawn = true;
             }
 
+            if(count < (10 + level) && canSpawn)
+            {
+                SpawnEnemy(1);
+                m_cooldown = 1;
+            }
+
+            if (count == (10 + level))
+                canSpawn = false;
         }
+
     }
 
     void SpawnEnemy(float difficultyScale)
