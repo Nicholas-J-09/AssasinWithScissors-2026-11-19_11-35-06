@@ -4,7 +4,9 @@ using UnityEngine;
 
 public class EnemySpawner : MonoBehaviour
 {
+    // ----- audio ------
 
+    public AudioManager p_audio;
     private bool canSpawn; // only spawn if the flag is true.
     public  int level = 0;
     //----------PUBLIC VARS-----------
@@ -71,7 +73,9 @@ public class EnemySpawner : MonoBehaviour
     {
         GameObject newEnemy = Instantiate(p_enemyPrefab);
         newEnemy.transform.position = transform.position;
-        
+
+        //pass audio into the enemy instance
+        Enemy enemy = newEnemy.GetComponent<Enemy>();
 
     }
 }

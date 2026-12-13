@@ -7,6 +7,10 @@ public class Player : MonoBehaviour
 
     //--------------PUBLIC VARS--------------
 
+    //------audio-------
+
+    public AudioManager p_audioManager;
+
     //-----prefabs------
     public GameObject p_scissors;
 
@@ -40,6 +44,7 @@ public class Player : MonoBehaviour
     private float m_hasSummonedScissors;
     private bool m_isScissorActive = false;
 
+    private int m_scissorDamage = 1;
     private GameObject m_scissors;
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
@@ -71,6 +76,10 @@ public class Player : MonoBehaviour
             //instantiate scissor object, should exist for as long as button is pressed
             m_scissors = Instantiate(p_scissors);
             m_scissors.transform.position = transform.position;
+            Scissors scissors = m_scissors.GetComponent<Scissors>();
+            scissors.setDamage(m_scissorDamage);
+
+            p_audioManager.playSFX(p_audioManager.summonScissors);
 
             m_isScissorActive = true;
         }
@@ -121,7 +130,7 @@ public class Player : MonoBehaviour
         
         if(collision.gameObject.CompareTag("projectile"))
         {
-            p_healthPoints -= 3;
+            p_healthPoints -= 5;
             Destroy(collision.gameObject);
         }
     }
@@ -163,4 +172,17 @@ public class Player : MonoBehaviour
     {
         return m_speed;
     }    
+
+    //scissor damage - set the scissor damage output when creating instance of scissors
+
+    //getter and setter
+    public void setScissorDamage(int value)
+    {
+        m_scissorDamage = value;
+    }
+
+    public int getScissorDamage()
+    {
+        return m_scissorDamage;
+    }
 }

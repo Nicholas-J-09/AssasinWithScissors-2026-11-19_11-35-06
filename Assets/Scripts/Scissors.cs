@@ -8,6 +8,8 @@ public class Scissors : MonoBehaviour
     public float p_speed = 2.0f;
 
     public LayerMask p_layerMask;
+
+    private int m_damage = 1;
     //-----------PRIVATE VARS-----------
 
     //-----movement-----
@@ -59,11 +61,16 @@ public class Scissors : MonoBehaviour
         {
 
             Enemy current = other.GetComponent<Enemy>();
-            current.TakeDamage(1, transform.forward, 3);
+            current.TakeDamage(m_damage, transform.forward, 3);
             
             Debug.Log(current.getHealth());
 
         }
 
+    }
+
+    public void setDamage(int value)
+    {
+        m_damage = value;
     }
 }

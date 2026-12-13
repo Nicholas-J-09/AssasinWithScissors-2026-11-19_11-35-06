@@ -13,6 +13,9 @@ public class Enemy : MonoBehaviour
     public bool m_isRanger = false;
     private Vector3 m_destination;
     //----------PRIVATE VARS-----------
+    // ----- audio ----
+    AudioManager m_audio;
+
 
     //--ENEMY AI-----
     private GameObject m_player;
@@ -20,7 +23,7 @@ public class Enemy : MonoBehaviour
     private Rigidbody m_rigidbody;
 
     //health
-    private int m_maxHealth = 3;
+    private int m_maxHealth = 0;
     private int m_currentHealth = 3;
 
     //-------attacks-----
@@ -30,8 +33,10 @@ public class Enemy : MonoBehaviour
     void Start()
     {
         m_rigidbody = GetComponent<Rigidbody>();
+        m_maxHealth = Random.Range(6, 12);
         m_currentHealth = m_maxHealth;
         m_agent = GetComponent<NavMeshAgent>();
+        m_audio = FindAnyObjectByType<AudioManager>();
 
         //set player variable for enemy to follow
         m_player = GameObject.FindGameObjectsWithTag("Player")[0];
@@ -106,7 +111,7 @@ public class Enemy : MonoBehaviour
         {
             Player player = collision.gameObject.GetComponent<Player>();
             //deal damage to player
-            player.takeDamage(1, (player.transform.forward * -1).normalized, 120);
+            player.takeDamage(Random.Range(3, 6), (player.transform.forward * -1).normalized, 120);
 
             //do animation
 
@@ -126,9 +131,16 @@ public class Enemy : MonoBehaviour
     {
         if(Random.Range(0,2) < 1)
         {
+            m_audio.playSFX(m_audio.grunt);
+
             GameObject chi = Instantiate(p_chiPrefab);
             chi.transform.position = transform.position;
+
         }
         Destroy(gameObject);
     }
+
+
+
 }
+

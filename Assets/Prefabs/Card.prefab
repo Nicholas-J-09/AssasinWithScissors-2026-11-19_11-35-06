@@ -91,10 +91,10 @@ MonoBehaviour:
   m_EditorClassIdentifier: '::'
   p_ChiBoost: {fileID: 6795131737313186562, guid: bf49f54396ff3d540a0d3bebe8cae3b3, type: 3}
   p_healthBoost: {fileID: -74974973749130680, guid: b5fdc0fee601f6a4684deb2cf9ae683d, type: 3}
-  p_SplitScissors: {fileID: 8957324059118975939, guid: dca32865fb6935440be9f2bc5ffb519b, type: 3}
+  p_SplitScissors: {fileID: 0}
   p_summonMinion: {fileID: 2285122633880855585, guid: def320778f6181341a77a8da4dadd550, type: 3}
   p_increaseSpeed: {fileID: 10907, guid: 0000000000000000f000000000000000, type: 0}
-  p_scissorDamage: {fileID: 0}
+  p_scissorDamage: {fileID: 8957324059118975939, guid: dca32865fb6935440be9f2bc5ffb519b, type: 3}
   cardType: 0
 --- !u!1 &2279698609498766352
 GameObject:
