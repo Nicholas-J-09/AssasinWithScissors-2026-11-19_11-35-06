@@ -6,8 +6,7 @@ public class Upgrades : MonoBehaviour
 {
     //get cards which are on the table
     public GameObject p_card;
-    private bool haveEnemiesSpawned = false;
-    private bool showMenu = false;
+
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {

@@ -62,7 +62,7 @@ public class Player : MonoBehaviour
 
         if(m_hasSummonedScissors == 1.0f && p_chiPoints > 0.0f)
         {
-            p_chiPoints -= 0.1f;
+            p_chiPoints -= 0.05f;
             chiBar.value = p_chiPoints / 100.0f;
         }
 
@@ -115,7 +115,17 @@ public class Player : MonoBehaviour
             Destroy(gameObject);
     }
 
-    
+
+    private void OnCollisionEnter(Collision collision)
+    {
+        
+        if(collision.gameObject.CompareTag("projectile"))
+        {
+            p_healthPoints -= 3;
+            Destroy(collision.gameObject);
+        }
+    }
+
     public void setChi(float value)
     {
         p_chiPoints = value;

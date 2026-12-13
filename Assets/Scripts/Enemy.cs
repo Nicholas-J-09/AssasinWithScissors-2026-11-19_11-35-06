@@ -1,13 +1,17 @@
 using UnityEngine;
 using UnityEngine.AI;
+using UnityEngine.Rendering.Universal;
 
 public class Enemy : MonoBehaviour
 {
     //----------PUBLIC VARS-----------
 
     public GameObject p_chiPrefab;
+    public GameObject p_projectilePrefab;
     //--ENEMY AI---
     private NavMeshAgent m_agent;
+    public bool m_isRanger = false;
+    private Vector3 m_destination;
     //----------PRIVATE VARS-----------
 
     //--ENEMY AI-----
@@ -31,6 +35,18 @@ public class Enemy : MonoBehaviour
 
         //set player variable for enemy to follow
         m_player = GameObject.FindGameObjectsWithTag("Player")[0];
+
+        //decide whether to throw projectule or to mellee attack
+        int isRanger = Random.Range(0, 10);
+
+        //20% cahnce that an enemy will spawn a ranger
+        if (isRanger > 8)
+        {
+            m_isRanger = true;
+
+            //set destination
+            m_destination = m_player.transform.position + new Vector3(Random.Range(-5, 5), Random.Range(-5, 5), 0.0f);
+        }
     }
 
     // Update is called once per frame
@@ -40,8 +56,24 @@ public class Enemy : MonoBehaviour
         {   
             m_hitCooldown -= Time.deltaTime;
         }
+        else if(m_isRanger && m_hitCooldown <= 0)
+        {
+            //shoot projectile
+            GameObject proj = Instantiate(p_projectilePrefab);
+            proj.transform.position = transform.position + new Vector3(0, 3.5f, 0);
 
-        m_agent.SetDestination(m_player.transform.position);
+            Vector3 diff = m_player.transform.position - transform.position;
+            diff.y = 0;
+
+            proj.GetComponent<Rigidbody>().AddForce((diff.normalized ) * 10 + new Vector3(0, diff.magnitude * 0.01f, 0), ForceMode.Impulse);
+            m_hitCooldown = 3;
+            Debug.Log("shoot");
+        }
+
+        if (!m_isRanger )
+            m_destination = m_player.transform.position;
+
+        m_agent.SetDestination(m_destination);
     }
 
     //-----------PUBLIC FUNCTIONS-------------

@@ -166,6 +166,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Enemy
   p_chiPrefab: {fileID: 3677086802279413987, guid: 06995566efdd6e44187e9776ba4314bc, type: 3}
+  p_projectilePrefab: {fileID: 3695255647341416204, guid: 1e3f5e3b3db873247bf9e12c72d669bb, type: 3}
+  m_isRanger: 0
   m_hitCooldown: 3
 --- !u!136 &5462238209737077698
 CapsuleCollider:

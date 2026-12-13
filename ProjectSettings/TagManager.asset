@@ -8,6 +8,7 @@ TagManager:
   - Enemy
   - Chi
   - Card
+  - projectile
   layers:
   - Default
   - TransparentFX
