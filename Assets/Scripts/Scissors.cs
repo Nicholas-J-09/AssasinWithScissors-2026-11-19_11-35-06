@@ -12,6 +12,9 @@ public class Scissors : MonoBehaviour
     private int m_damage = 1;
     //-----------PRIVATE VARS-----------
 
+    //---- audio ----
+    AudioManager m_audio;
+
     //-----movement-----
     private Rigidbody m_rigidbody;
     private Vector3 m_screenPos;
@@ -21,13 +24,15 @@ public class Scissors : MonoBehaviour
     void Start()
     {
         m_rigidbody = GetComponent<Rigidbody>();
-
+        m_audio = FindAnyObjectByType<AudioManager>();
 
     }
 
     // Update is called once per frame
     void Update()
     {
+        transform.Rotate(0.0f, 10, 0.0f);
+
         m_screenPos = Input.mousePosition;
         //m_screenPos.z = Camera.main.nearClipPlane + 1;
 
@@ -39,7 +44,7 @@ public class Scissors : MonoBehaviour
         {
             m_worldPos = hitData.point;
             transform.position = Vector3.MoveTowards(transform.position, m_worldPos, p_speed * Time.deltaTime);
-            transform.Rotate(m_worldPos, Space.World);
+            //transform.Rotate(m_worldPos, Space.World);
 
         }
 
@@ -62,7 +67,8 @@ public class Scissors : MonoBehaviour
 
             Enemy current = other.GetComponent<Enemy>();
             current.TakeDamage(m_damage, transform.forward, 3);
-            
+
+            m_audio.playSFX(m_audio.grunt);
             Debug.Log(current.getHealth());
 
         }

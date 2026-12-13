@@ -57,7 +57,8 @@ public class Player : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
-
+        //set rotation
+        transform.forward = m_movement;
         m_movement = p_movement.action.ReadValue<Vector3>();
         //1 is true 0 is false
         m_hasSummonedScissors = p_summonScissors.action.ReadValue<float>();
