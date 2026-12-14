@@ -89,10 +89,12 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 6071c3478188db049b39f231d62d710e, type: 3}
   m_Name: 
   m_EditorClassIdentifier: '::'
+  p_minionPrefab: {fileID: 4868577847541437816, guid: d8a2f18471888b544a25bde31cb70895, type: 3}
   p_ChiBoost: {fileID: 9071751438275779466, guid: d5633f573cc43534c9536ba594b317af, type: 3}
   p_healthBoost: {fileID: -8630923909508717717, guid: e27629ae2d601c14bb72ae9ba2e1c507, type: 3}
   p_increaseSpeed: {fileID: -9083362998159298969, guid: 1782ff8ac0dad554ebd4268d77558ceb, type: 3}
   p_scissorDamage: {fileID: 6689946350199266671, guid: 680661628981dd648bd64fbc323ec123, type: 3}
+  p_summonMinion: {fileID: -3006910796817865258, guid: 79d617e242c206247af2e4b83aa184e1, type: 3}
   cardType: 0
 --- !u!1 &2279698609498766352
 GameObject:

@@ -4,6 +4,8 @@ using UnityEngine.UI;
 
 public class Card : MonoBehaviour
 {
+    //summon
+    public GameObject p_minionPrefab;
 
     // ------- audio --------
     private AudioManager m_audio;
@@ -13,13 +15,17 @@ public class Card : MonoBehaviour
     public Sprite p_healthBoost;
     public Sprite p_increaseSpeed;
     public Sprite p_scissorDamage;
+    public Sprite p_summonMinion;
 
     public enum cardtype
     {
         CHI_BOOST = 0,// lasts for whole game, is stackable
         HEALTH_BOOST  = 1, // lasts for whole game, is stackable.
         INCREASE_SPEED = 2, //lasts sfor whole game. is stackable.
-        INCREASE_SCISSOR_DAMAGE = 3 //lasts the whole game. is stackable.
+        INCREASE_SCISSOR_DAMAGE = 3, //lasts the whole game. is stackable.
+        SUMMON_MINION = 4 //summons a minion for 60 seconds. is stackable.
+
+
     }
 
 
@@ -31,7 +37,7 @@ public class Card : MonoBehaviour
         m_audio = FindAnyObjectByType<AudioManager>(); 
 
         //set random type
-        cardType = (cardtype)Random.Range(0, 4);
+        cardType = (cardtype)Random.Range(0, 5);
 
         //set iamge
         switch (cardType)
@@ -52,6 +58,9 @@ public class Card : MonoBehaviour
                 setImage(p_scissorDamage);
                 break;
 
+            case cardtype.SUMMON_MINION:
+                setImage(p_summonMinion);
+                break;
 
         }
     }
@@ -83,10 +92,12 @@ public class Card : MonoBehaviour
 
             case cardtype.INCREASE_SCISSOR_DAMAGE:
                 player.setScissorDamage(player.getScissorDamage() + 1);
+                break;
 
-                Debug.Log("INCREASE SPEED");
+            case cardtype.SUMMON_MINION:
+                GameObject minion = Instantiate(p_minionPrefab);
+                minion.transform.position = player.transform.position + new Vector3(0, 2, 0);
 
-                Debug.Log(player.getScissorDamage());
                 break;
 
         }

@@ -122,7 +122,10 @@ public class Player : MonoBehaviour
         Debug.Log(p_healthPoints);
 
         if (p_healthPoints <= 0)
-            Destroy(gameObject);
+        {
+
+            ChangeScene.MoveToScene(1); // moves to main menu
+        }
     }
 
 

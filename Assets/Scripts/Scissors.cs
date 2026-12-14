@@ -67,7 +67,7 @@ public class Scissors : MonoBehaviour
 
             Enemy current = other.GetComponent<Enemy>();
             current.TakeDamage(m_damage, transform.forward, 3);
-
+            
             m_audio.playSFX(m_audio.grunt);
             Debug.Log(current.getHealth());
 
