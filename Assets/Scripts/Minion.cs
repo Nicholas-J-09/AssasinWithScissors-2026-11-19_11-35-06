@@ -3,44 +3,49 @@ using UnityEngine;
 
 public class Minion : MonoBehaviour
 {
-    //----private-----
+    private Rigidbody m_rigidbody;
 
-    Rigidbody m_rigidbody;
-    float m_lifetime = 60.0f; // the minion only exists for 1 minute
+    // the minion only exists for 1 minute. however, it may be changed or viewed from the editor
+    public float p_lifetime = 60.0f;
 
-    // Start is called once before the first execution of Update after the MonoBehaviour is created
+
     void Start()
     {
         m_rigidbody = GetComponent<Rigidbody>();
     }
 
-    // Update is called once per frame
     void Update()
     {
         //decrease timer
-        m_lifetime -= Time.deltaTime;
+        p_lifetime -= Time.deltaTime;
 
-        if (m_lifetime <= 0.0f)
+        if (p_lifetime <= 0.0f)
             Destroy(gameObject);
 
+        //get enemy in scene 
         Enemy current = FindAnyObjectByType<Enemy>();
 
         //get direction of where the minion should roll.
         Vector3 diff = current.transform.position - transform.position;
         diff = diff.normalized;
 
+        //apply force to rigid body towards an enemy
         m_rigidbody.AddForce(diff, ForceMode.Impulse);
 
     }
 
-    //collision with enemy
-
+    //----------------COLLISIONS ---------------
     private void OnCollisionEnter(Collision collision)
     {
+        //do damage to enemies
         if(collision.gameObject.CompareTag("Enemy"))
         {
             Enemy enemy = collision.gameObject.GetComponent<Enemy>();
-            enemy.TakeDamage(1, new Vector3(0.0f, 10.0f, 0.0f), 1);
+
+            //get difference between the two objects positions
+            Vector3 knockback = enemy.transform.position - transform.position;
+
+            enemy.TakeDamage(1, knockback, 100);
         }
     }
 }

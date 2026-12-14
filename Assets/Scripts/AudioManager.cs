@@ -2,9 +2,11 @@ using UnityEngine;
 
 public class AudioManager : MonoBehaviour
 {
+    //serialize field to show in editor
     [SerializeField] AudioSource musicSource;
     [SerializeField] AudioSource SFXSource;
 
+    //sound clips
     public AudioClip background;
     public AudioClip enemyDeath;
     public AudioClip collectChi;
@@ -17,11 +19,6 @@ public class AudioManager : MonoBehaviour
     {
         musicSource.clip = background;
         musicSource.Play();
-    }
-
-    // Update is called once per frame
-    void Update()
-    {
     }
 
     public void playSFX(AudioClip audioClip)

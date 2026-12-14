@@ -5,8 +5,6 @@ using UnityEngine.UI;
 public class Player : MonoBehaviour
 {
 
-    //--------------PUBLIC VARS--------------
-
     //------audio-------
 
     public AudioManager p_audioManager;
@@ -16,7 +14,6 @@ public class Player : MonoBehaviour
 
     //------input------
     public InputActionReference p_movement;
-
     public InputActionReference p_summonScissors;
 
     //------health systems-----
@@ -24,29 +21,27 @@ public class Player : MonoBehaviour
     public int p_healthPoints = 100;
 
     public Slider healthBar;
-    public Slider chiBar;
 
+    //-------Chi Systems ---------
     //dont have max for chiPoints so that oyu can "Overload" your chi
     public float p_chiPoints = 100.0f;
-    //--------movement----------
+    public Slider chiBar;
 
-
-    //--------------PRIVATE VARS--------------
-
-    //----components---
-    //private Rigidbody m_rigidbody;
 
     //-----movement-----
+    public float p_speed = 5.0f;
+
     private CharacterController m_characterController;
-    private float m_speed = 5.0f;
     private Vector3 m_movement;
 
+    //-------scissors------------
     private float m_hasSummonedScissors;
     private bool m_isScissorActive = false;
-
-    private int m_scissorDamage = 1;
+    public int p_scissorDamage = 1; 
     private GameObject m_scissors;
-    // Start is called once before the first execution of Update after the MonoBehaviour is created
+
+
+
     void Start()
     {
         //m_rigidbody = GetComponent<Rigidbody>();
@@ -57,33 +52,40 @@ public class Player : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
-        //set rotation
+        //set rotation - so that the player looks in the right direction
         transform.forward = m_movement;
+
+        //get movememnt vector from input
         m_movement = p_movement.action.ReadValue<Vector3>();
+        m_characterController.SimpleMove(m_movement * p_speed);
+
         //1 is true 0 is false
         m_hasSummonedScissors = p_summonScissors.action.ReadValue<float>();
 
 
-        m_characterController.SimpleMove(m_movement * m_speed);
-
+        //if scissors are currently in use and player has Chi, decrememnt ChiPoints
         if(m_hasSummonedScissors == 1.0f && p_chiPoints > 0.0f)
         {
             p_chiPoints -= 0.05f;
             chiBar.value = p_chiPoints / 100.0f;
         }
 
+        //if the player is pressing shift and scissors arent out yet - and has chi points
         if (m_hasSummonedScissors == 1.0f && !m_isScissorActive && p_chiPoints > 0.0f)
         {
             //instantiate scissor object, should exist for as long as button is pressed
             m_scissors = Instantiate(p_scissors);
             m_scissors.transform.position = transform.position;
             Scissors scissors = m_scissors.GetComponent<Scissors>();
-            scissors.setDamage(m_scissorDamage);
+            scissors.setDamage(p_scissorDamage);
 
             p_audioManager.playSFX(p_audioManager.summonScissors);
 
+            //set is scissors active flag to true, to ensure the player cant have more than one scissors out at a time.
             m_isScissorActive = true;
         }
+
+        //if shift not pressed or chi-points is run out then get rid of scissors
         if (m_hasSummonedScissors == 0.0f || p_chiPoints < 0.0f)
         {
             //destroy scissors
@@ -97,20 +99,6 @@ public class Player : MonoBehaviour
 
     }
 
-    private void ReturnScissors()
-    {
-       // m_scissors = GetComponent<Scissors>();
-
-       // m_scissors.
-
-    }
-
-    private void FixedUpdate()
-    {
-
-        //transform.position += m_movement * 5.0f; //AddForce(m_movement * 10.0f, ForceMode.Force);
-    }
-
 
     //---------PUBLIC FUNCTIONS------------
 
@@ -119,19 +107,18 @@ public class Player : MonoBehaviour
         p_healthPoints -= damage;
         m_characterController.Move(knockback * knockbackForce * Time.deltaTime);
 
-        Debug.Log(p_healthPoints);
-
+        //upon death change scene to main menu
         if (p_healthPoints <= 0)
         {
-
             ChangeScene.MoveToScene(1); // moves to main menu
         }
     }
 
+    //------------COLLISION --------------
 
     private void OnCollisionEnter(Collision collision)
     {
-        
+        //if player collides with a projectile, do set amount of damage.
         if(collision.gameObject.CompareTag("projectile"))
         {
             p_healthPoints -= 5;
@@ -139,6 +126,8 @@ public class Player : MonoBehaviour
         }
     }
 
+    //-----------getters and setters ----------------
+    //chi
     public void setChi(float value)
     {
         p_chiPoints = value;
@@ -149,7 +138,7 @@ public class Player : MonoBehaviour
         return p_chiPoints;
     }
 
-    //get and set health
+    //health
     public void setMaxHealth(int value)
     {
         p_maxHealthPoints = value;
@@ -168,25 +157,24 @@ public class Player : MonoBehaviour
         return p_healthPoints;
     }
 
+    //speed
     public void setSpeed(float value)
     {
-        m_speed = value;
+        p_speed = value;
     }
     public float getSpeed()
     {
-        return m_speed;
+        return p_speed;
     }    
 
-    //scissor damage - set the scissor damage output when creating instance of scissors
-
-    //getter and setter
+    //scissor damage
     public void setScissorDamage(int value)
     {
-        m_scissorDamage = value;
+        p_scissorDamage = value;
     }
 
     public int getScissorDamage()
     {
-        return m_scissorDamage;
+        return p_scissorDamage;
     }
 }

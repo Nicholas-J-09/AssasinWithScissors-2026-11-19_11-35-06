@@ -4,41 +4,57 @@ using UnityEngine.Rendering.Universal;
 
 public class Enemy : MonoBehaviour
 {
-    //----------PUBLIC VARS-----------
+    //------------PREFABS ----------------
 
+    //Chi for spawning Chi in when enemy dies
     public GameObject p_chiPrefab;
+
+    //projectile for the ranger AI varient.
     public GameObject p_projectilePrefab;
-    //--ENEMY AI---
+
+    //-------------ENEMY AI----------------
+    // enemy AI functions
     private NavMeshAgent m_agent;
-    public bool m_isRanger = false;
+    
+    //determines attack and moving behaviour in update loop
+    private bool m_isRanger = false;
+
+    //the destination the AI moves towards
     private Vector3 m_destination;
-    //----------PRIVATE VARS-----------
-    // ----- audio ----
-    AudioManager m_audio;
 
-
-    //--ENEMY AI-----
     private GameObject m_player;
+
+    //cooldown for hitting an enemy (or throwing projectiles.) time decrements in update()
+    private float m_hitCooldown = 3.0f;
+
+
+    // -------------- audio ----------------
+    AudioManager m_audio;
 
     private Rigidbody m_rigidbody;
 
-    //health
-    private int m_maxHealth = 0;
-    private int m_currentHealth = 3;
 
-    //-------attacks-----
-    public float m_hitCooldown = 3.0f;
 
-    // Start is called once before the first execution of Update after the MonoBehaviour is created
+    //------------- HEALTH ---------------
+    public int p_maxHealth = 0; // initially 0, however set to random value in start()
+    public int p_currentHealth = 3; // set to max health in start();
+
+
+
+
+    //-------------------- FUNCTIONS --------------------
+
     void Start()
     {
+        //set initial values
         m_rigidbody = GetComponent<Rigidbody>();
-        m_maxHealth = Random.Range(6, 12);
-        m_currentHealth = m_maxHealth;
+
         m_agent = GetComponent<NavMeshAgent>();
         m_audio = FindAnyObjectByType<AudioManager>();
 
-        //set player variable for enemy to follow
+        p_maxHealth = Random.Range(6, 12);
+        p_currentHealth = p_maxHealth;
+
         m_player = GameObject.FindGameObjectsWithTag("Player")[0];
 
         //decide whether to throw projectule or to mellee attack
@@ -48,43 +64,47 @@ public class Enemy : MonoBehaviour
         if (isRanger > 8)
         {
             m_isRanger = true;
-
-            //set destination
+            //set destination, within 5 units radius of player
             m_destination = m_player.transform.position + new Vector3(Random.Range(-5, 5), Random.Range(-5, 5), 0.0f);
         }
     }
 
-    // Update is called once per frame
     void Update()
     {
         if(m_hitCooldown > 0)
         {   
+            //decrement cooldown
             m_hitCooldown -= Time.deltaTime;
         }
+        //if enemy is of ranger varient and can attack
         else if(m_isRanger && m_hitCooldown <= 0)
         {
             //shoot projectile
             GameObject proj = Instantiate(p_projectilePrefab);
             proj.transform.position = transform.position + new Vector3(0, 3.5f, 0);
 
+            //get differnece between player and enemy pos
             Vector3 diff = m_player.transform.position - transform.position;
             diff.y = 0;
 
+            //apply physics force to projectile object. scale y value for scuffed aiming
             proj.GetComponent<Rigidbody>().AddForce((diff.normalized ) * 10 + new Vector3(0, diff.magnitude * 0.01f, 0), ForceMode.Impulse);
+
             m_hitCooldown = 3;
-            Debug.Log("shoot");
         }
 
+        //update destination for non ranger enemy
         if (!m_isRanger )
             m_destination = m_player.transform.position;
 
+        //move towards destination
         m_agent.SetDestination(m_destination);
     }
 
     //-----------PUBLIC FUNCTIONS-------------
     public void TakeDamage(int damage, Vector3 knockback, float multiplier)
     {
-        m_currentHealth -= damage;
+        p_currentHealth -= damage;
         m_rigidbody.AddForce(knockback * multiplier, ForceMode.Impulse);
 
         //check if dead using function
@@ -96,24 +116,36 @@ public class Enemy : MonoBehaviour
     //CHECK IF THE ENEMY IS DEAD.
     void checkIfDead()
     {
-        if(m_currentHealth <= 0)
+        if(p_currentHealth <= 0)
         {
+            //chance of spawning Chi uppon dying
+            if (Random.Range(0, 2) < 1)
+            {
+                GameObject chi = Instantiate(p_chiPrefab);
+                chi.transform.position = transform.position;
+            }
 
-            death();
+            //play sound
+            m_audio.playSFX(m_audio.grunt);
+
+            //destroy enemy object
+            Destroy(gameObject);
         }
     }
 
-    //COLLISION CHECK
+    //---------------COLLISION CHECK--------------------
 
     private void OnCollisionEnter(Collision collision)
     {
         if(collision.gameObject.CompareTag("Player") && m_hitCooldown <= 0)
         {
             Player player = collision.gameObject.GetComponent<Player>();
-            //deal damage to player
-            player.takeDamage(Random.Range(3, 6), (player.transform.forward * -1).normalized, 120);
 
-            //do animation
+            // the differnece between player and enemy, direction of knockback;
+            Vector3 knockback = (player.transform.position - transform.position).normalized;
+
+            //deal damage to player
+            player.takeDamage(Random.Range(3, 6), knockback, 120);
 
             //reset cooldown
             m_hitCooldown = 3;
@@ -124,21 +156,10 @@ public class Enemy : MonoBehaviour
 
     public int getHealth()
     {
-        return m_currentHealth;
+        return p_currentHealth;
     }
 
-    private void death()
-    {
-        if(Random.Range(0,2) < 1)
-        {
-            m_audio.playSFX(m_audio.grunt);
 
-            GameObject chi = Instantiate(p_chiPrefab);
-            chi.transform.position = transform.position;
-
-        }
-        Destroy(gameObject);
-    }
 
 
 

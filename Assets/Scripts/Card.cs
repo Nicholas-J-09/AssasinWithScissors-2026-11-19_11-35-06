@@ -4,19 +4,21 @@ using UnityEngine.UI;
 
 public class Card : MonoBehaviour
 {
-    //summon
+    //-------- prefabs ----------
     public GameObject p_minionPrefab;
 
     // ------- audio --------
-    private AudioManager m_audio;
+    private AudioManager m_audio; // for the select powerup sound
 
-    //images
+    // -------- images ----------
     public Sprite p_ChiBoost;
     public Sprite p_healthBoost;
     public Sprite p_increaseSpeed;
     public Sprite p_scissorDamage;
     public Sprite p_summonMinion;
 
+
+    //enum for variety of card types to be represented through value yet depicted in code by a name
     public enum cardtype
     {
         CHI_BOOST = 0,// lasts for whole game, is stackable
@@ -25,10 +27,9 @@ public class Card : MonoBehaviour
         INCREASE_SCISSOR_DAMAGE = 3, //lasts the whole game. is stackable.
         SUMMON_MINION = 4 //summons a minion for 60 seconds. is stackable.
 
-
     }
 
-
+    //public cardtype variable so that the type can be changed in editor
     public cardtype cardType;
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
@@ -39,7 +40,7 @@ public class Card : MonoBehaviour
         //set random type
         cardType = (cardtype)Random.Range(0, 5);
 
-        //set iamge
+        //set texture of card using switch case statment
         switch (cardType)
         {
             case cardtype.CHI_BOOST:
@@ -65,16 +66,13 @@ public class Card : MonoBehaviour
         }
     }
 
-    // Update is called once per frame
-    void Update()
-    {
-        
-    }
-
     public void CardEffect()
     {
+        //get player
         GameObject playerObj = GameObject.FindGameObjectWithTag("Player");
         Player player = playerObj.GetComponent<Player>();
+
+        // execute card effect based on card type
         switch (cardType)
         {
             case cardtype.CHI_BOOST:
@@ -95,6 +93,7 @@ public class Card : MonoBehaviour
                 break;
 
             case cardtype.SUMMON_MINION:
+                //spawn minion at players position
                 GameObject minion = Instantiate(p_minionPrefab);
                 minion.transform.position = player.transform.position + new Vector3(0, 2, 0);
 
@@ -102,11 +101,14 @@ public class Card : MonoBehaviour
 
         }
 
+        //de-select all objects - so that the button is not constantly selected.
         GameObject myEventSystem = GameObject.Find("EventSystem");
         myEventSystem.GetComponent<UnityEngine.EventSystems.EventSystem>().SetSelectedGameObject(null);
 
+        // play 8 bit sound
         m_audio.playSFX(m_audio.pickPowerup);
 
+        //destroy object
         Destroy(gameObject);
 
     }
