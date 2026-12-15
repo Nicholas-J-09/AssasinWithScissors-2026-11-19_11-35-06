@@ -25,13 +25,17 @@ public class Minion : MonoBehaviour
         //get enemy in scene 
         Enemy current = FindAnyObjectByType<Enemy>();
 
-        //get direction of where the minion should roll.
-        Vector3 diff = current.transform.position - transform.position;
-        diff = diff.normalized;
+        //if there are no objects in the scene, current will be null, thus
+        //getting its tranforms causes errors and i need this check
+        if(current != null)
+        {
+            //get direction of where the minion should roll.
+            Vector3 diff = current.transform.position - transform.position;
+            diff = diff.normalized;
 
-        //apply force to rigid body towards an enemy
-        m_rigidbody.AddForce(diff, ForceMode.Impulse);
-
+            //apply force to rigid body towards an enemy
+            m_rigidbody.AddForce(diff, ForceMode.Impulse);
+        }
     }
 
     //----------------COLLISIONS ---------------
@@ -45,7 +49,7 @@ public class Minion : MonoBehaviour
             //get difference between the two objects positions
             Vector3 knockback = enemy.transform.position - transform.position;
 
-            enemy.TakeDamage(1, knockback, 100);
+            enemy.TakeDamage(1, knockback, 10);
         }
     }
 }
