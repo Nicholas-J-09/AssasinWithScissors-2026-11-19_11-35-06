@@ -69,7 +69,7 @@ public class Player : MonoBehaviour
         //if scissors are currently in use and player has Chi, decrememnt ChiPoints
         if(m_scissorInput == 1.0f && p_chiPoints > 0.0f)
         {
-            p_chiPoints -= 0.05f;
+            p_chiPoints -= 5.0f * Time.deltaTime;
             chiBar.value = p_chiPoints / 100.0f;
         }
 
