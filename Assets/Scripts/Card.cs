@@ -26,7 +26,6 @@ public class Card : MonoBehaviour
         INCREASE_SPEED = 2, //lasts sfor whole game. is stackable.
         INCREASE_SCISSOR_DAMAGE = 3, //lasts the whole game. is stackable.
         SUMMON_MINION = 4 //summons a minion for 60 seconds. is stackable.
-
     }
 
     //public cardtype variable so that the type can be changed in editor

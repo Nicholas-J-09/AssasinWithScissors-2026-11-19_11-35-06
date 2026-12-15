@@ -32,10 +32,14 @@ public class Player : MonoBehaviour
     public float p_speed = 5.0f;
 
     private CharacterController m_characterController;
-    private Vector3 m_movement;
+    private Vector3 m_movementInput;
 
-    //-------scissors------------
-    private float m_hasSummonedScissors;
+    //-------scissors-----------
+    
+    //gets input - either 0 or 1 - from shift button.
+    private float m_scissorInput;
+
+    //flag to see if scissors are currentlya in the scene already
     private bool m_isScissorActive = false;
     public int p_scissorDamage = 1; 
     private GameObject m_scissors;
@@ -44,7 +48,6 @@ public class Player : MonoBehaviour
 
     void Start()
     {
-        //m_rigidbody = GetComponent<Rigidbody>();
         m_characterController = GetComponent<CharacterController>();
     }
 
@@ -53,25 +56,25 @@ public class Player : MonoBehaviour
     void Update()
     {
         //set rotation - so that the player looks in the right direction
-        transform.forward = m_movement;
+        transform.forward = m_movementInput;
 
         //get movememnt vector from input
-        m_movement = p_movement.action.ReadValue<Vector3>();
-        m_characterController.SimpleMove(m_movement * p_speed);
+        m_movementInput = p_movement.action.ReadValue<Vector3>();
+        m_characterController.SimpleMove(m_movementInput * p_speed);
 
         //1 is true 0 is false
-        m_hasSummonedScissors = p_summonScissors.action.ReadValue<float>();
+        m_scissorInput = p_summonScissors.action.ReadValue<float>();
 
 
         //if scissors are currently in use and player has Chi, decrememnt ChiPoints
-        if(m_hasSummonedScissors == 1.0f && p_chiPoints > 0.0f)
+        if(m_scissorInput == 1.0f && p_chiPoints > 0.0f)
         {
             p_chiPoints -= 0.05f;
             chiBar.value = p_chiPoints / 100.0f;
         }
 
         //if the player is pressing shift and scissors arent out yet - and has chi points
-        if (m_hasSummonedScissors == 1.0f && !m_isScissorActive && p_chiPoints > 0.0f)
+        if (m_scissorInput == 1.0f && !m_isScissorActive && p_chiPoints > 0.0f)
         {
             //instantiate scissor object, should exist for as long as button is pressed
             m_scissors = Instantiate(p_scissors);
@@ -86,7 +89,7 @@ public class Player : MonoBehaviour
         }
 
         //if shift not pressed or chi-points is run out then get rid of scissors
-        if (m_hasSummonedScissors == 0.0f || p_chiPoints < 0.0f)
+        if (m_scissorInput == 0.0f || p_chiPoints < 0.0f)
         {
             //destroy scissors
             Destroy(m_scissors);

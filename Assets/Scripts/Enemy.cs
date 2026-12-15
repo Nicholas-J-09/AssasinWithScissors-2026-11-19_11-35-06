@@ -65,11 +65,13 @@ public class Enemy : MonoBehaviour
         {
             m_isRanger = true;
             //set destination, within 5 units radius of player
-            m_destination = m_player.transform.position + new Vector3(Random.Range(-5, 5), Random.Range(-5, 5), 0.0f);
+            m_destination = m_player.transform.position + new Vector3(Random.Range(-5, 5),
+                                                                      Random.Range(-5, 5),
+                                                                      0.0f);
         }
     }
 
-    void Update()
+    void Update()   
     {
         if(m_hitCooldown > 0)
         {   
@@ -88,7 +90,9 @@ public class Enemy : MonoBehaviour
             diff.y = 0;
 
             //apply physics force to projectile object. scale y value for scuffed aiming
-            proj.GetComponent<Rigidbody>().AddForce((diff.normalized ) * 10 + new Vector3(0, diff.magnitude * 0.01f, 0), ForceMode.Impulse);
+            proj.GetComponent<Rigidbody>().AddForce((diff.normalized ) * 10
+                                                        + new Vector3(0, diff.magnitude * 0.01f, 0)
+                                                    , ForceMode.Impulse);
 
             m_hitCooldown = 3;
         }
