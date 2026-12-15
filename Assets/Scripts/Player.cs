@@ -113,7 +113,7 @@ public class Player : MonoBehaviour
         //upon death change scene to main menu
         if (p_healthPoints <= 0)
         {
-            ChangeScene.MoveToScene(1); // moves to main menu
+            ChangeScene.MoveToScene(0); // moves to main menu
         }
     }
 
